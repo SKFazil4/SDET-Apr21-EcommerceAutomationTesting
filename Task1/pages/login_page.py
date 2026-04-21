@@ -1,6 +1,7 @@
 from playwright.sync_api import Page, expect
 import os
 from datetime import datetime
+import uuid
 
 class Login:
     def __init__(self, page:Page):
@@ -11,8 +12,7 @@ class Login:
         folder = "screenshots"
         os.makedirs(folder, exist_ok=True)
 
-        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        file_path = f"{folder}/{name}_{timestamp}.png"
+        file_path = f"{folder}/{name}_{uuid.uuid4()}.png"
 
         self.page.screenshot(path=file_path)
         print(f"Sceenshot saved: {file_path}")
@@ -30,7 +30,7 @@ class Login:
         self.page.locator('#login-button').click()
 
     def check_home_page(self):
-        expect(self.page.locator('.app-logo')).to_be_visible(timeout=5000)
+        expect(self.page.locator('.app_logo')).to_be_visible(timeout=5000)
 
     def check_for_error(self):
         assert self.page.locator('[data-test="error"]').text_content().strip() in self.errors

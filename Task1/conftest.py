@@ -1,5 +1,6 @@
 import pytest
 import os
+import uuid
 from datetime import datetime
 from playwright.sync_api import Playwright
 from pages.login_page import Login
@@ -15,9 +16,8 @@ def browser_context(playwright:Playwright, request):
     # 🔥 AFTER TEST EXECUTION
     if hasattr(request.node, "rep_call") and request.node.rep_call.failed:
         os.makedirs("screenshots", exist_ok=True)
-        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
 
-        file_name = f"screenshots/FAIL_{request.node.name}_{timestamp}.png"
+        file_name = f"screenshots/FAIL_{request.node.name}_{uuid.uuid4()}.png"
 
         try:
             if not page.is_closed():

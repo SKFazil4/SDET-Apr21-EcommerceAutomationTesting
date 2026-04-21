@@ -6,7 +6,7 @@ Feature: Login Page
     Examples:
     | username | password | result |
     | standard_user | secret_sauce | success |
-#    | standard_users | secret_sauce | error  |
-#    |                |              | error  |
-#    | standard_user  |              | error  |
-#    | locked_out_user | secret_sauce | error |
+    | standard_users | secret_sauce | error  |
+    |                |              | error  |
+    | standard_user  |              | error  |
+    | locked_out_user | secret_sauce | error |
